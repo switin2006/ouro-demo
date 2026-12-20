@@ -1,10 +1,15 @@
 """Invoices."""
+import calendar
+
 from tinyshop.money import show
 
 
 def due_date(sent):
     """An invoice is due one month after it was sent."""
-    return sent.replace(month=sent.month + 1)
+    year = sent.year + (sent.month == 12)
+    month = 1 if sent.month == 12 else sent.month + 1
+    day = min(sent.day, calendar.monthrange(year, month)[1])
+    return sent.replace(year=year, month=month, day=day)
 
 
 def invoice(customer, cart, sent):
