@@ -30,6 +30,14 @@ def test_due_date():
     assert due_date(date(2026, 3, 10)) == date(2026, 4, 10)
 
 
+def test_due_date_december():
+    assert due_date(date(2026, 12, 15)) == date(2027, 1, 15)
+
+
+def test_due_date_january_last_day():
+    assert due_date(date(2026, 1, 31)) == date(2026, 2, 28)
+
+
 def test_invoice():
     cart = Cart()
     cart.add("Pen", "1.50", 2)
